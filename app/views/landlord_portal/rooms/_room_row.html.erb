@@ -1,9 +1,26 @@
 <%# Local variables: house, room %>
 <% rental_unit = room.rental_unit %>
+<%
+  debt = local_assigns.dig(:room_debts, room.id) || @room_debts&.[](room.id) || room.total_debt
+  unpaid_count = local_assigns.dig(:room_unpaid_counts, room.id) || @room_unpaid_counts&.[](room.id) || room.unpaid_invoices_count
+%>
 <tr id="<%= dom_id(room) %>">
-  <td><%= t("form.room.self") %> <%= room.name %></td>
   <td>
-    <%= room.tenants_count %> / <%= room.max_slots %>
+    <div class="d-flex align-items-center gap-2 flex-wrap">
+      <span><%= t("form.room.self") %> <%= room.name %></span>
+      <% if debt.to_i > 0 %>
+        <%= link_to landlord_house_invoices_path(house, floor_id: room.floor_id, room_id: room.id, status: "pending"),
+                    class: "room-debt-badge",
+                    data: { turbo_frame: "_top" },
+                    title: t("form.room.debt_tooltip", count: unpaid_count, amount: format_money(debt)) do %>
+          <span class="material-symbols-filled">receipt_long</span>
+          <span><%= t("form.room.debt_badge", amount: format_money(debt)) %></span>
+        <% end %>
+      <% end %>
+    </div>
+  </td>
+  <td>
+    <span class="tenant-count-badge"><%= room.tenants_count %></span> / <%= room.max_slots %>
   </td>
   <td><%= number_with_delimiter(rental_unit&.rent || 0) %></td>
   <td><%= number_with_delimiter(rental_unit&.deposit || 0) %></td>

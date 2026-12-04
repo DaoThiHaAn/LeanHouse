@@ -12,13 +12,22 @@ class LandlordPortal::RoomsController < LandlordPortal::BaseController
   # Return the filtered table partial
   def filtered
     @rooms = filtered_rooms
+    room_ids = @rooms.map(&:id)
+    @room_debts = Invoice.kept
+                         .where(room_id: room_ids, status: %w[pending overdue])
+                         .group(:room_id)
+                         .sum(:total_amount)
+    @room_unpaid_counts = Invoice.kept
+                                 .where(room_id: room_ids, status: %w[pending overdue])
+                                 .group(:room_id)
+                                 .count
 
     if @house.room?
       render partial: "room_table",
-            locals: { house: @house, rooms: @rooms }
+            locals: { house: @house, rooms: @rooms, room_debts: @room_debts, room_unpaid_counts: @room_unpaid_counts }
     else
       render partial: "room_table_bed",
-           locals: { house: @house, rooms: @rooms }
+           locals: { house: @house, rooms: @rooms, room_debts: @room_debts, room_unpaid_counts: @room_unpaid_counts }
     end
   end
 

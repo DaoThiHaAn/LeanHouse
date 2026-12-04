@@ -58,6 +58,8 @@ vi:
     tenants: "Khách thuê"
     services: "Dịch vụ"
     properties: "Tài sản"
+    unpaid_invoices_indicator: "Có %{count} hóa đơn chưa thanh toán"
+    contract_attention_indicator: "Có hợp đồng quá hạn chưa ký gia hạn mới"
     secondary_toggle_expand: "Hiển thị thanh quản lý"
     secondary_toggle_close: "Đóng thanh quản lý"
     back_house_index: "Quay về Danh sách Nhà"

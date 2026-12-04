@@ -222,6 +222,8 @@ vi:
       max_tenants_unit: "Tối đa %{count} người"
       single_occupancy: "Bạn đang ở một mình trong phòng này"
       single_occupancy_desc: "Hiện chưa có thêm thành viên nào khác trong phòng."
+      debt_badge: "Nợ: %{amount}"
+      debt_tooltip: "Phòng này có %{count} hóa đơn chưa thanh toán (Tổng nợ: %{amount})"
 
 
     tenant:

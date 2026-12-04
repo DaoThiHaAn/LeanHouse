@@ -221,6 +221,8 @@ en:
       max_tenants_unit: "Max %{count} tenants"
       single_occupancy: "You are currently living alone in this room"
       single_occupancy_desc: "There are currently no other roommates in this room."
+      debt_badge: "Debt: %{amount}"
+      debt_tooltip: "This room has %{count} unpaid invoices (Total debt: %{amount})"
 
     tenant:
       self: "Tenants"

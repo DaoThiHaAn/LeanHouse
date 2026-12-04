@@ -1,6 +1,7 @@
 <%# Local variable: house, other_houses %>
 
 <div class="secondary-nav-container" data-controller="secondary-nav">
+<%= turbo_stream_from house, :secondary_nav if house.present? %>
 <!-- Collapsible Navigation Bar -->
 <nav class="collapse show secondary-nav-wrapper"
     id="secondaryNavbar" data-secondary-nav-target="navbar">
@@ -75,7 +76,8 @@
         <% end %>
 
         <%= link_to landlord_house_contracts_path(house), class: class_names("card", "other-card", active: controller_name == "contracts") do %>
-            <div class="card-body p-0 d-flex flex-column gap-1 align-items-center justify-content-center">
+            <div class="card-body p-0 d-flex flex-column gap-1 align-items-center justify-content-center position-relative">
+                <%= render "layouts/shared_components/nav_indicator_contracts", house: house %>
                 <%= image_tag "contracts.png", alt: "Contract Icon" %>
                 <h5 class="m-0 text-center card-title d-flex align-items-center">
                     <%= t("bar.contracts") %>
@@ -84,7 +86,8 @@
         <% end %>
 
         <%= link_to landlord_house_invoices_path(house), class: class_names("card", "other-card", active: controller_name == "invoices") do %>
-            <div class="card-body p-0 d-flex flex-column gap-1 align-items-center justify-content-center">
+            <div class="card-body p-0 d-flex flex-column gap-1 align-items-center justify-content-center position-relative">
+                <%= render "layouts/shared_components/nav_indicator_invoices", house: house %>
                 <%= image_tag "expenses.png", alt: "Invoice Icon" %>
                 <h5 class="m-0 text-center card-title d-flex align-items-center">
                     <%= t("bar.invoices") %>

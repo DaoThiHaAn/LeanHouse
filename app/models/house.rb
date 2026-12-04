@@ -111,6 +111,28 @@ class House < ApplicationRecord
     invoices.kept.where(status: %w[pending overdue]).count
   end
 
+  def has_unpaid_invoices?
+    invoices.kept.where(status: %w[pending overdue]).exists?
+  end
+
+  def has_overdue_contracts_without_renewal?
+    active_tenant_ids = currently_linked_tenant_ids
+    return false if active_tenant_ids.empty?
+
+    active_contract_tenant_ids = contracts.where(tenant_id: active_tenant_ids, end_date: nil)
+                                          .where("contracts.due_date >= ?", Date.current)
+                                          .select(:tenant_id)
+
+    contracts.where(tenant_id: active_tenant_ids)
+             .where("contracts.due_date < ?", Date.current)
+             .where.not(tenant_id: active_contract_tenant_ids)
+             .exists?
+  end
+
+  def has_contract_attention?
+    has_overdue_contracts_without_renewal?
+  end
+
   # MODEL METHODS
 
   def reach_max_floors?

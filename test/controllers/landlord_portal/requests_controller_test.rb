@@ -356,7 +356,7 @@ class LandlordPortal::RequestsControllerTest < ActionDispatch::IntegrationTest
 
     get landlord_request_path(@landlord_request), headers: { "Turbo-Frame" => "request_detail_modal" }
     assert_response :success
-    assert_select "div", text: I18n.t("request.documents_purged"), count: 0
+    assert_select ".alert", text: /#{Regexp.escape(I18n.t("request.documents_purged"))}/, count: 0
     assert_select "span.text-secondary.fst-italic", text: I18n.t("not_available")
   end
 
@@ -370,6 +370,6 @@ class LandlordPortal::RequestsControllerTest < ActionDispatch::IntegrationTest
 
     get landlord_request_path(@landlord_request), headers: { "Turbo-Frame" => "request_detail_modal" }
     assert_response :success
-    assert_select "div", text: I18n.t("request.documents_purged"), count: 1
+    assert_select ".alert", text: /#{Regexp.escape(I18n.t("request.documents_purged"))}/, count: 1
   end
 end

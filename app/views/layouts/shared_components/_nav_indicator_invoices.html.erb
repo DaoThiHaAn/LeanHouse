@@ -1,0 +1,7 @@
+<span id="house_<%= house.id %>_invoices_indicator">
+  <% if house.has_unpaid_invoices? %>
+    <span class="nav-indicator-dot"
+          title="<%= t('bar.unpaid_invoices_indicator', count: house.unpaid_invoices_count) %>"
+          aria-label="<%= t('bar.unpaid_invoices_indicator', count: house.unpaid_invoices_count) %>"></span>
+  <% end %>
+</span>

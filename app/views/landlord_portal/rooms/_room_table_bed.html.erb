@@ -38,7 +38,7 @@
           </tr>
 
           <% floor_rooms.each do |room| %>
-            <%= render "room_row_bed", house: house, room: room %>
+            <%= render "room_row_bed", house: house, room: room, room_debts: local_assigns[:room_debts], room_unpaid_counts: local_assigns[:room_unpaid_counts] %>
           <% end %>
         <% end %>
       <% end %>

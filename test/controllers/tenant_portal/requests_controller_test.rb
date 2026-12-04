@@ -195,7 +195,7 @@ class TenantPortal::RequestsControllerTest < ActionDispatch::IntegrationTest
 
     get tenant_request_path(@tenant_request), headers: { "Turbo-Frame" => "request_detail_modal" }
     assert_response :success
-    assert_select "div", text: I18n.t("request.documents_purged"), count: 0
+    assert_select ".alert", text: /#{Regexp.escape(I18n.t("request.documents_purged"))}/, count: 0
     assert_select "span.text-secondary.fst-italic", text: I18n.t("not_available")
   end
 
@@ -209,6 +209,6 @@ class TenantPortal::RequestsControllerTest < ActionDispatch::IntegrationTest
 
     get tenant_request_path(@tenant_request), headers: { "Turbo-Frame" => "request_detail_modal" }
     assert_response :success
-    assert_select "div", text: I18n.t("request.documents_purged"), count: 1
+    assert_select ".alert", text: /#{Regexp.escape(I18n.t("request.documents_purged"))}/, count: 1
   end
 end

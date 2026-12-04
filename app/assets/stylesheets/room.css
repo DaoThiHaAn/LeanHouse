@@ -64,8 +64,44 @@
   color: #0d8395;
 }
 
+.tenant-count-badge {
+  padding: 0.2rem 0.5rem;
+  font-weight: 700;
+  color: rgb(50, 71, 81);
+  background-color: #e6f8f5;
+  border: 1px solid #cceadb;
+  border-radius: 10px;
+}
+
+.room-debt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.775rem;
+  font-weight: 600;
+  color: #dc3545;
+  background-color: #fdf2f2;
+  border: 1px solid #f8d7da;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.2s ease-in-out;
+  white-space: nowrap;
+}
+
+.room-debt-badge:hover {
+  background-color: #f8d7da;
+  color: #b02a37;
+  transform: translateY(-1px);
+}
+
+.room-debt-badge .material-symbols-filled {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
 /* ==========================================================================
-   Tenant Room View Modern Styles
+   Tenant Room View
    ========================================================================== */
 
 .tenant-room-container {

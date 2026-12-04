@@ -58,6 +58,8 @@ en:
     tenants: "Tenants"
     services: "Services"
     properties: "Assets"
+    unpaid_invoices_indicator: "%{count} unpaid invoice(s)"
+    contract_attention_indicator: "Overdue contracts without new renewal signed"
     secondary_toggle_expand: "Show Management Bar"
     secondary_toggle_close: "Close Management Bar"
     back_house_index: "Back to Properties List"

@@ -1,0 +1,7 @@
+<span id="house_<%= house.id %>_contracts_indicator">
+  <% if house.has_contract_attention? %>
+    <span class="nav-indicator-dot"
+          title="<%= t('bar.contract_attention_indicator') %>"
+          aria-label="<%= t('bar.contract_attention_indicator') %>"></span>
+  <% end %>
+</span>

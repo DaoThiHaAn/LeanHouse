@@ -69,6 +69,14 @@ class Room < ApplicationRecord
     service_variants.any?(&:is_real_time?)
   end
 
+  def total_debt
+    invoices.kept.where(status: %w[pending overdue]).sum(:total_amount)
+  end
+
+  def unpaid_invoices_count
+    invoices.kept.where(status: %w[pending overdue]).count
+  end
+
   # Can be rented
   def available?
     !deleted && tenants_count < max_slots

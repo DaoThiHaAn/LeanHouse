@@ -62,6 +62,7 @@ vi:
     tabs:
       room: "Hóa đơn theo phòng"
       individual: "Hóa đơn thu phí tùy chọn"
+      unpaid_total: "Có %{count} hóa đơn chưa thanh toán"
 
     total_custom_billing: "Tổng tiền cần thu (tất cả người thuê)"
     edit_invoice: "Chỉnh sửa hóa đơn"

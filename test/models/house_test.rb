@@ -165,4 +165,90 @@ class HouseTest < ActiveSupport::TestCase
     assert_not @house_empty.full?
     assert @house_empty.non_full?
   end
+
+  test "has_unpaid_invoices? returns true when pending or overdue invoices exist" do
+    assert_not @house_occupied.has_unpaid_invoices?
+
+    floor = @house_occupied.floors.first
+    room = floor.rooms.first
+    @house_occupied.invoices.create!(
+      code: "HD-NAV-TEST-1",
+      title: "Hóa đơn thử nghiệm",
+      room: room,
+      created_by: @landlord_user,
+      billing_month: Date.current.beginning_of_month,
+      due_date: Date.current + 5.days,
+      invoice_type: :room,
+      status: :pending,
+      subtotal: 1_000_000,
+      total_amount: 1_000_000
+    )
+
+    assert @house_occupied.has_unpaid_invoices?
+  end
+
+  test "has_contract_attention? returns true only for overdue contracts of current tenants without new renewal" do
+    assert_not @house_occupied.has_contract_attention?
+
+    tenant_user = User.create!(
+      fullname: "Tenant Test",
+      tel: "0909998877",
+      password: "Password123",
+      password_confirmation: "Password123",
+      role: "tenant",
+      sex: "female",
+      bday: 25.years.ago.to_date,
+      address: "123 Street",
+      tel_verified_at: Time.current
+    )
+    tenant = Tenant.find_or_create_by!(id: tenant_user.id)
+    unit1 = @house_occupied.rooms.first.rental_unit
+    stay = TenantStay.create!(tenant: tenant, rental_unit: unit1, checkin_at: 1.year.ago, has_contract: true)
+
+    contract = @house_occupied.contracts.build(
+      name: "HD thuê phòng cũ",
+      landlord: @landlord,
+      tenant: tenant,
+      landlord_citizen_id: "012345678901",
+      tenant_citizen_id: "098765432109",
+      start_date: 1.year.ago.to_date,
+      due_date: 1.day.ago.to_date # overdue
+    )
+    contract.documents.attach(
+      io: File.open(Rails.root.join("test/fixtures/files/normal.png")),
+      filename: "doc1.png",
+      content_type: "image/png"
+    )
+    contract.save!
+
+    # 1. Overdue and no new contract -> true
+    assert @house_occupied.has_overdue_contracts_without_renewal?
+    assert @house_occupied.has_contract_attention?
+
+    # 2. Tenant signs new contract (renewal) -> false
+    new_contract = @house_occupied.contracts.build(
+      name: "HD gia hạn mới",
+      landlord: @landlord,
+      tenant: tenant,
+      landlord_citizen_id: "012345678901",
+      tenant_citizen_id: "098765432109",
+      start_date: Date.current,
+      due_date: 6.months.from_now.to_date
+    )
+    new_contract.documents.attach(
+      io: File.open(Rails.root.join("test/fixtures/files/normal.png")),
+      filename: "doc2.png",
+      content_type: "image/png"
+    )
+    new_contract.save!
+
+    assert_not @house_occupied.reload.has_overdue_contracts_without_renewal?
+
+    # 3. If new contract is destroyed but tenant checks out -> false
+    new_contract.destroy!
+    assert @house_occupied.reload.has_overdue_contracts_without_renewal?
+
+    stay.update!(checkout_at: Time.current)
+    assert_not @house_occupied.reload.has_overdue_contracts_without_renewal?
+  end
 end

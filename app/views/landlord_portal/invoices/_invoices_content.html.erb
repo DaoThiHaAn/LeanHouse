@@ -19,7 +19,9 @@
         <span class="material-symbols-filled fs-5">sensor_door</span>
         <span><%= t("invoice.tabs.room") %></span>
         <% if @room_count.to_i > 0 %>
-          <span class="room-count badge rounded-pill ms-1"><%= @room_count %></span>
+          <span class="room-count badge rounded-pill ms-1" title="<%= t('invoice.tabs.unpaid_total', count: @room_count) %>">
+            <%= @room_count %>
+          </span>
         <% end %>
       <% end %>
 
@@ -29,7 +31,9 @@
         <span class="material-symbols-outlined fs-4">tune</span>
         <span><%= t("invoice.tabs.individual") %></span>
         <% if @individual_count.to_i > 0 %>
-          <span class="badge bg-secondary bg-opacity-25 text-dark rounded-pill ms-1"><%= @individual_count %></span>
+          <span class="badge bg-secondary bg-opacity-25 text-dark rounded-pill ms-1" title="<%= t('invoice.tabs.unpaid_total', count: @individual_count) %>">
+            <%= @individual_count %>
+          </span>
         <% end %>
       <% end %>
     </div>

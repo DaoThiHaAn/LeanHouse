@@ -66,6 +66,7 @@ en:
     tabs:
       room: "Room & Service Invoices"
       individual: "Custom Fee Invoices"
+      unpaid_total: "%{count} unpaid invoice(s)"
     edit_dates_and_info: "Edit Dates & Note"
     update_success: "Invoice details updated successfully!"
     month_invoice: "INVOICE FOR MONTH %{month}"

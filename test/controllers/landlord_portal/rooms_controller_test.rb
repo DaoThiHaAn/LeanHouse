@@ -334,4 +334,32 @@ class LandlordPortal::RoomsControllerTest < ActionDispatch::IntegrationTest
     # Check room with fixed service links to tab=fixed and month
     assert_select "a[href*='#{landlord_house_room_service_usage_logs_path(@house, @room_full)}'][href*='tab=fixed'][href*='month=#{current_month}']"
   end
+
+  test "filtered room list renders debt badge when room has unpaid invoices" do
+    sign_in_as(@landlord_user)
+
+    @house.invoices.create!(
+      code: "HD-TEST-ALPHA-DEBT",
+      title: "Hóa đơn Alpha",
+      room: @room_occupied,
+      created_by: @landlord_user,
+      billing_month: Date.current.beginning_of_month,
+      due_date: Date.current + 5.days,
+      invoice_type: :room,
+      status: :pending,
+      subtotal: 1_200_000,
+      total_amount: 1_200_000
+    )
+
+    get filtered_landlord_house_rooms_path(@house)
+    assert_response :success
+
+    # Alpha has debt badge linking to invoices
+    assert_select "tr##{ActionView::RecordIdentifier.dom_id(@room_occupied)} a.room-debt-badge", count: 1 do |badges|
+      assert_includes badges.first.text, "1,200,000"
+    end
+
+    # Beta has no unpaid invoices, so no badge
+    assert_select "tr##{ActionView::RecordIdentifier.dom_id(@room_full)} a.room-debt-badge", count: 0
+  end
 end

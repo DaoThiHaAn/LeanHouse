@@ -1,5 +1,5 @@
 <footer class="w-100 d-flex flex-md-row flex-column align-items-center justify-content-center
-							p-2 px-md-3 pt-md-4 gap-4">
+              p-2 px-md-3 pt-md-4 gap-4">
     <!-- Col 1: Logo -->
     <%= image_tag "logo.png", alt: "LeanHouse Logo", class: "logo" %>
 
@@ -10,8 +10,8 @@
             <!-- Links rows -->
             <div class="main-links d-flex flex-column flex-wrap align-items-start gap-2">
                 <%= link_to root_path, class: "d-flex align-items-center gap-1" do %>
-									<span class="icon material-symbols-filled">home</span>
-									<%= t('bar.home') %>
+                  <span class="icon material-symbols-filled">home</span>
+                  <%= t('bar.home') %>
                 <% end %>
                 <%= link_to t('bar.about'), root_path(anchor: "about-us") %>
                 <%= link_to t('bar.features'), root_path(anchor: "features") %>
@@ -41,13 +41,6 @@
                 <a href="mailto:customerservice@leanhouse.com">customerservice@leanhouse.com</a>
                 </p>
             </div>
-
-            <!-- BCT Logos -->
-            <div class="d-flex flex-row flex-lg-column gap-3">
-                <%= image_tag "da-thong-bao-bct.png", alt: t('bar.notified'), class: "notify-bct" %>
-                <%= image_tag "da-dang-ky-bct.png", alt: t('bar.registered'), class: "reg-bct" %>
-            </div>
-
         </div>
 
         <!-- Row 2: copyright -->
