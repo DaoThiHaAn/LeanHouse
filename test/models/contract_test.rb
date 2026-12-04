@@ -234,4 +234,3 @@ class ContractTest < ActiveSupport::TestCase
     contract
   end
 end
-

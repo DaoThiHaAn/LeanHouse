@@ -115,25 +115,25 @@ module InvoicesHelper
       parts << content_tag(:div, user.fullname, class: "fw-semibold text-dark")
       if room_text.present?
         room_content = if room_deleted
-                         safe_join([
-                           content_tag(:span, room_text, class: "text-decoration-line-through text-secondary"),
-                           content_tag(:span, t("status_deleted"), class: "badge bg-secondary-subtle text-secondary border border-secondary-subtle small ms-1")
-                         ])
-                       else
-                         room_text
-                       end
+          safe_join([
+            content_tag(:span, room_text, class: "text-decoration-line-through text-secondary"),
+            content_tag(:span, t("status_deleted"), class: "badge bg-secondary-subtle text-secondary border border-secondary-subtle small ms-1")
+          ])
+        else
+          room_text
+        end
         parts << content_tag(:div, room_content, class: "small text-secondary")
       end
       parts << content_tag(:small, user.tel, class: "text-secondary font-monospace d-block") if user.tel.present?
     else
       room_content = if room_deleted
-                       safe_join([
-                         content_tag(:span, room_text, class: "text-decoration-line-through text-secondary"),
-                         content_tag(:span, t("status_deleted"), class: "badge bg-secondary-subtle text-secondary border border-secondary-subtle small ms-1")
-                       ])
-                     else
-                       room_text
-                     end
+        safe_join([
+          content_tag(:span, room_text, class: "text-decoration-line-through text-secondary"),
+          content_tag(:span, t("status_deleted"), class: "badge bg-secondary-subtle text-secondary border border-secondary-subtle small ms-1")
+        ])
+      else
+        room_text
+      end
       parts << content_tag(:p, room_content, class: "d-flex align-items-center gap-1 mb-0 fw-semibold text-dark")
     end
 

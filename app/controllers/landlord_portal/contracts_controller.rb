@@ -42,10 +42,10 @@ class LandlordPortal::ContractsController < LandlordPortal::BaseController
   def former_tenants
     active_tenant_ids = @house.currently_linked_tenant_ids
     scope = if active_tenant_ids.present?
-              @house.contracts.where.not(tenant_id: active_tenant_ids)
-            else
-              @house.contracts
-            end
+      @house.contracts.where.not(tenant_id: active_tenant_ids)
+    else
+      @house.contracts
+    end
 
     # Extract all distinct years from former contracts
     @available_years = scope.pluck(

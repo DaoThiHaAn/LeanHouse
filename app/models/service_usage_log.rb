@@ -144,5 +144,4 @@ class ServiceUsageLog < ApplicationRecord
       throw :abort
     end
   end
-
 end

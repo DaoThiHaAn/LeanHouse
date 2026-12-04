@@ -131,4 +131,3 @@ class ContractClosingTest < ActiveSupport::TestCase
     contract
   end
 end
-

@@ -42,4 +42,3 @@ class AdminPortal::DashboardStatsServiceTest < ActiveSupport::TestCase
     assert_respond_to result.recent_houses, :each
   end
 end
-
